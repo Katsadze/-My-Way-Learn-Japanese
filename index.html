@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>僕の道 | My Way – Learn Japanese</title>
+  <meta name="description" content="僕の道 (My Way) is a Japanese learning website with lessons for hiragana, katakana, kanji and more.">
+
+  <meta name="theme-color" content="#050404">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="sakura" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="siteHeader">
+
+    <div class="header-inner">
+
+      <a class="brand" href="index.html" aria-label="僕の道 My Way, home">
+
+        <span class="brand-jp">僕の道</span>
+        <span class="brand-en">My Way</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <a href="hira.html">Hiragana</a>
+        <a href="katakana.html">Katakana</a>
+        <a href="kanji.html">Kanji</a>
+        <a href="materials.html">Other Materials</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero">
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-sun"></div>
+        <div class="hero-vertical">僕の道</div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="hero-kicker"><span>日本語を学ぼう</span></p>
+        <h1 class="hero-title">
+          <span class="line"><span>Walk your own</span></span>
+          <span class="line"><span>road to Japanese.</span></span>
+        </h1>
+        <p class="hero-text">Learn to read and write at your own pace. Begin with the sounds of hiragana, move through katakana, and grow into kanji one step at a time.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="hira.html">Start with Hiragana</a>
+          <a class="btn btn-ghost" href="materials.html">Browse materials</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="paths" id="paths">
+      <div class="container">
+        <header class="section-head">
+          <h2>Choose where your road begins</h2>
+          <p>Each part of the Japanese writing system has its own page. Follow them in order, or jump to what you need.</p>
+        </header>
+
+        <ol class="road">
+          <li class="stop">
+            <span class="stop-glyph" lang="ja" aria-hidden="true">あ</span>
+            <div class="stop-body">
+              <h3>Hiragana</h3>
+              <p>The first script every learner meets. Forty-six characters that carry every basic sound of the language.</p>
+              <a class="stop-link" href="hira.html">Open Hiragana</a>
+            </div>
+            <span class="stop-meta">46 characters</span>
+          </li>
+
+          <li class="stop">
+            <span class="stop-glyph" lang="ja" aria-hidden="true">ア</span>
+            <div class="stop-body">
+              <h3>Katakana</h3>
+              <p>Sharp, angular characters for foreign words, names and sound effects. Same sounds as hiragana, new shapes.</p>
+              <a class="stop-link" href="katakana.html">Open Katakana</a>
+            </div>
+            <span class="stop-meta">46 characters</span>
+          </li>
+
+          <li class="stop">
+            <span class="stop-glyph" lang="ja" aria-hidden="true">道</span>
+            <div class="stop-body">
+              <h3>Kanji</h3>
+              <p>Characters that carry meaning. Learn their readings, strokes and the words they build together.</p>
+              <a class="stop-link" href="kanji.html">Open Kanji</a>
+            </div>
+            <span class="stop-meta">2,136 jōyō kanji</span>
+          </li>
+
+          <li class="stop">
+            <span class="stop-glyph" lang="ja" aria-hidden="true">学</span>
+            <div class="stop-body">
+              <h3>Other Materials</h3>
+              <p>Vocabulary, grammar notes, practice sheets and extra resources to support everything you study.</p>
+              <a class="stop-link" href="materials.html">Open Other Materials</a>
+            </div>
+            <span class="stop-meta">Grammar · Vocabulary · Practice</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="warmup" id="warmup">
+      <div class="container warmup-grid">
+        <div class="warmup-copy">
+          <h2>Take one step today</h2>
+          <p>Say the character out loud, then draw it in the air. Press the button for another.</p>
+          <button class="btn btn-solid" id="nextGlyph" type="button">Show another character</button>
+        </div>
+
+        <div class="glyph-card" id="glyphCard" aria-live="polite">
+          <span class="glyph-type" id="glyphType">Hiragana</span>
+          <span class="glyph-char" id="glyphChar" lang="ja">あ</span>
+          <span class="glyph-read" id="glyphRead">a</span>
+          <span class="glyph-mean" id="glyphMean"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grove" aria-label="Sakura grove">
+      <div class="grove-text">
+        <p class="grove-jp" lang="ja">桜の下で、また明日。</p>
+        <p class="grove-en">Rest here a moment. Your road will be waiting tomorrow.</p>
+      </div>
+
+      <div class="grove-trees" aria-hidden="true">
+        <span class="grove-petal" style="--x:8%;--delay:0s;--dur:9s"></span>
+        <span class="grove-petal" style="--x:22%;--delay:3s;--dur:11s"></span>
+        <span class="grove-petal" style="--x:35%;--delay:6s;--dur:10s"></span>
+        <span class="grove-petal" style="--x:48%;--delay:1.5s;--dur:12s"></span>
+        <span class="grove-petal" style="--x:61%;--delay:4.5s;--dur:9.5s"></span>
+        <span class="grove-petal" style="--x:74%;--delay:7.5s;--dur:11s"></span>
+        <span class="grove-petal" style="--x:86%;--delay:2.5s;--dur:10s"></span>
+        <span class="grove-petal" style="--x:94%;--delay:5.5s;--dur:12s"></span>
+        <div class="tree tree-1" style="--d:-1s"></div>
+        <div class="tree tree-2" style="--d:-3.5s"></div>
+        <div class="tree tree-3" style="--d:-2s"></div>
+        <div class="tree tree-4" style="--d:-5s"></div>
+      </div>
+    </section>
+  </main>
+
+  <template id="treeTemplate">
+    <svg class="tree-svg" viewBox="0 0 400 420" focusable="false" aria-hidden="true">
+      <g class="tree-sway">
+        <path d="M172 420 C190 390 193 340 195 290 L209 290 C211 340 216 390 232 420 Z" fill="#4a1420"/>
+        <g class="limbs" fill="none" stroke="#4a1420" stroke-linecap="round">
+          <path d="M202 296 C200 240 204 170 200 96" stroke-width="12"/>
+          <path d="M201 280 C170 262 130 240 92 204" stroke-width="8"/>
+          <path d="M203 270 C240 252 285 230 322 192" stroke-width="8"/>
+          <path d="M201 220 C176 190 158 160 142 122" stroke-width="6"/>
+          <path d="M203 200 C230 170 252 142 270 112" stroke-width="6"/>
+        </g>
+        <g class="bloom b1">
+          <circle class="p3" cx="92" cy="200" r="34"/>
+          <circle class="p1" cx="68" cy="208" r="28"/>
+          <circle class="p1" cx="116" cy="210" r="26"/>
+          <circle class="p2" cx="94" cy="178" r="24"/>
+          <circle class="p4" cx="82" cy="190" r="12"/>
+          <circle class="p4" cx="110" cy="202" r="9"/>
+        </g>
+        <g class="bloom b2">
+          <circle class="p3" cx="322" cy="188" r="34"/>
+          <circle class="p1" cx="298" cy="196" r="28"/>
+          <circle class="p1" cx="346" cy="198" r="26"/>
+          <circle class="p2" cx="324" cy="166" r="24"/>
+          <circle class="p4" cx="312" cy="178" r="12"/>
+          <circle class="p4" cx="340" cy="190" r="9"/>
+        </g>
+        <g class="bloom b3">
+          <circle class="p3" cx="142" cy="118" r="34"/>
+          <circle class="p1" cx="118" cy="126" r="28"/>
+          <circle class="p1" cx="166" cy="128" r="26"/>
+          <circle class="p2" cx="144" cy="96" r="24"/>
+          <circle class="p4" cx="132" cy="108" r="12"/>
+          <circle class="p4" cx="160" cy="120" r="9"/>
+        </g>
+        <g class="bloom b4">
+          <circle class="p3" cx="270" cy="108" r="34"/>
+          <circle class="p1" cx="246" cy="116" r="28"/>
+          <circle class="p1" cx="294" cy="118" r="26"/>
+          <circle class="p2" cx="272" cy="86" r="24"/>
+          <circle class="p4" cx="260" cy="98" r="12"/>
+          <circle class="p4" cx="288" cy="110" r="9"/>
+        </g>
+        <g class="bloom b5">
+          <circle class="p3" cx="200" cy="88" r="34"/>
+          <circle class="p1" cx="176" cy="96" r="28"/>
+          <circle class="p1" cx="224" cy="98" r="26"/>
+          <circle class="p2" cx="202" cy="66" r="24"/>
+          <circle class="p4" cx="190" cy="78" r="12"/>
+          <circle class="p4" cx="218" cy="90" r="9"/>
+        </g>
+        <g class="bloom b6">
+          <circle class="p3" cx="200" cy="176" r="34"/>
+          <circle class="p1" cx="176" cy="184" r="28"/>
+          <circle class="p1" cx="224" cy="186" r="26"/>
+          <circle class="p2" cx="202" cy="154" r="24"/>
+          <circle class="p4" cx="190" cy="166" r="12"/>
+          <circle class="p4" cx="218" cy="178" r="9"/>
+        </g>
+        <g class="bloom b7">
+          <circle class="p3" cx="134" cy="238" r="34"/>
+          <circle class="p1" cx="110" cy="246" r="28"/>
+          <circle class="p1" cx="158" cy="248" r="26"/>
+          <circle class="p2" cx="136" cy="216" r="24"/>
+          <circle class="p4" cx="124" cy="228" r="12"/>
+          <circle class="p4" cx="152" cy="240" r="9"/>
+        </g>
+        <g class="bloom b8">
+          <circle class="p3" cx="274" cy="232" r="34"/>
+          <circle class="p1" cx="250" cy="240" r="28"/>
+          <circle class="p1" cx="298" cy="242" r="26"/>
+          <circle class="p2" cx="276" cy="210" r="24"/>
+          <circle class="p4" cx="264" cy="222" r="12"/>
+          <circle class="p4" cx="292" cy="234" r="9"/>
+        </g>
+      </g>
+    </svg>
+  </template>
+
+  <footer class="site-footer">
+    <div class="footer-watermark" aria-hidden="true">僕の道</div>
+
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="僕の道 My Way, home">
+          <span class="brand-jp">僕の道</span>
+          <span class="brand-en">My Way</span>
+        </a>
+        <p>A short sentence about the project goes here. Tell visitors who made this site and why.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Learn">
+        <h4>Learn</h4>
+        <a href="hira.html">Hiragana</a>
+        <a href="katakana.html">Katakana</a>
+        <a href="kanji.html">Kanji</a>
+        <a href="materials.html">Other Materials</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="About">
+        <h4>About</h4>
+        <a href="#">About me</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy</a>
+      </nav>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="mailto:your@email.com">your@email.com</a>
+        <a href="#">Instagram</a>
+        <a href="#">GitHub</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> 僕の道 My Way. Your name here.</p>
+      <p lang="ja">一歩ずつ、自分の道を。</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
