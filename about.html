@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | 僕の道 My Way</title>
+  <meta name="description" content="Meet the person behind 僕の道 (My Way), a calm and clear place to learn Japanese.">
+  <meta name="theme-color" content="#fbf8f3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="about.css">
+
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="sakura" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="僕の道 My Way, home">
+        <span class="brand-jp">僕の道</span>
+        <span class="brand-en">My Way</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <a href="hira.html">Hiragana</a>
+        <a href="kata.html">Katakana</a>
+        <a href="kanji.html">Kanji</a>
+        <a href="materials.html">Other Materials</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero hero--about">
+
+      <div class="hero-copy">
+
+        <p class="hero-kicker"><span>私について</span></p>
+
+        <h1 class="hero-title">
+
+          <span class="line"><span>Hello, I’m SANDRO-山土炉</span></span>
+          <span class="line"><span>and this is my way.</span></span>
+        </h1>
+
+        <p class="hero-text">僕の道 means “my way”. I made this site to help you learn Japanese calmly and clearly, one character at a time. This page is where I introduce myself.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="hira.html">Start learning</a>
+          <a class="btn btn-ghost" href="#story">Read my story</a>
+        </div>
+      </div>
+
+      <div class="lantern-scene" id="lanternScene" role="img" aria-label="A white paper lantern with the characters 日本 swaying gently beneath a temple roof at dusk">
+
+        <div class="scene-layer scene-far"><svg viewBox="0 0 400 540" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+
+            <g fill="#fff" opacity="0.6"><circle cx="40" cy="150" r="1"/><circle cx="120" cy="190" r="0.8"/><circle cx="210" cy="160" r="1.1"/><circle cx="330" cy="200" r="0.9"/><circle cx="370" cy="150" r="0.8"/><circle cx="70" cy="240" r="0.9"/><circle cx="260" cy="230" r="0.7"/><circle cx="180" cy="130" r="0.8"/><circle cx="310" cy="260" r="0.8"/><circle cx="20" cy="210" r="0.7"/></g>
+            <path d="M0 410 L60 366 L112 396 L172 346 L240 392 L300 356 L360 386 L400 366 V540 H0Z" fill="#2b2240" opacity="0.9"/>
+            <path d="M0 440 L70 408 L150 436 L230 400 L320 434 L400 410 V540 H0Z" fill="#1d1730"/>
+            <g fill="#15111d"><rect x="72.5" y="440" width="39.0" height="12"/><path d="M46.0 440 Q53.0 437 72.5 426 L111.5 426 Q131.0 437 138.0 440 Z"/><rect x="75.0" y="414" width="34.0" height="12"/><path d="M51.0 414 Q58.0 411 75.0 400 L109.0 400 Q126.0 411 133.0 414 Z"/><rect x="77.5" y="388" width="29.0" height="12"/><path d="M56.0 388 Q63.0 385 77.5 374 L106.5 374 Q121.0 385 128.0 388 Z"/><rect x="80.0" y="362" width="24.0" height="12"/><path d="M61.0 362 Q68.0 359 80.0 348 L104.0 348 Q116.0 359 123.0 362 Z"/><rect x="82.5" y="336" width="19.0" height="12"/><path d="M66.0 336 Q73.0 333 82.5 322 L101.5 322 Q111.0 333 118.0 336 Z"/><rect x="90.5" y="296" width="3" height="26"/><rect x="87" y="298" width="10" height="1.8"/><rect x="87" y="303" width="10" height="1.8"/><rect x="87" y="308" width="10" height="1.8"/><rect x="87" y="313" width="10" height="1.8"/></g>
+
+            <path d="M0 478 Q120 446 220 474 T400 460 V540 H0Z" fill="#100c16"/>
+          </svg></div>
+
+        <div class="scene-layer scene-haze"></div>
+        <div class="scene-layer scene-near">
+          <div class="temple-roof">
+
+            <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+
+              <defs>
+                <linearGradient id="roofBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#1a1d23"/></linearGradient>
+                <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e3d2a"/><stop offset="1" stop-color="#2a190f"/></linearGradient>
+                <linearGradient id="underShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.65"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+                <radialGradient id="roofGlow" cx="272" cy="112" r="110" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb866" stop-opacity="0.38"/><stop offset="1" stop-color="#ffb866" stop-opacity="0"/></radialGradient>
+                <pattern id="roofTiles" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 11.5H16" stroke="#000" stroke-opacity="0.4"/><path d="M8 0V12" stroke="#fff" stroke-opacity="0.06"/></pattern>
+                <pattern id="eaveTiles" width="16" height="14" patternUnits="userSpaceOnUse"><circle cx="8" cy="7" r="5.6" fill="#262a32" stroke="#5f6572"/><circle cx="8" cy="7" r="2" fill="none" stroke="#5f6572" stroke-width="0.6"/></pattern>
+                <pattern id="rafters" width="14" height="40" patternUnits="userSpaceOnUse"><rect width="14" height="40" fill="#1b110c"/><rect x="3" width="8" height="40" fill="#3b261a"/><rect x="3" width="2" height="40" fill="#563829"/></pattern>
+              </defs>
+              <rect width="400" height="52" fill="url(#roofBody)"/>
+              <rect width="400" height="52" fill="url(#roofTiles)"/>
+              <rect y="52" width="400" height="14" fill="#16181d"/>
+              <rect y="52" width="400" height="14" fill="url(#eaveTiles)"/>
+              <rect y="66" width="400" height="38" fill="url(#rafters)"/>
+              <rect y="66" width="400" height="38" fill="url(#underShade)"/>
+              <rect y="102" width="400" height="14" fill="url(#beamGrad)"/>
+              <rect y="102" width="400" height="1.5" fill="#ffdcb4" fill-opacity="0.2"/>
+              <rect y="116" width="400" height="4" fill="#000" fill-opacity="0.35"/>
+              <rect y="52" width="400" height="68" fill="url(#roofGlow)"/>
+            </svg>
+
+            <div class="lantern-anchor">
+              <span class="lantern-ring"></span>
+              <div class="lantern-pendulum">
+                <span class="lantern-cord"></span>
+                <div class="lantern-body">
+                  <span class="lantern-wash"></span>
+                  <span class="lantern-halo"></span>
+                  <span class="lantern-hook"></span>
+                  <span class="lantern-cap lantern-cap--top"></span>
+                  <div class="lantern-paper">
+                    <span class="lantern-inner-light"></span>
+                    <span class="lantern-flame"></span>
+                    <span class="lantern-ribs"><i class="lantern-rib" style="--y:8.0%;--w:52.6%"></i><i class="lantern-rib" style="--y:15.0%;--w:69.3%"></i><i class="lantern-rib" style="--y:22.0%;--w:80.4%"></i><i class="lantern-rib" style="--y:29.0%;--w:88.0%"></i><i class="lantern-rib" style="--y:36.0%;--w:93.1%"></i><i class="lantern-rib" style="--y:43.0%;--w:96.0%"></i><i class="lantern-rib" style="--y:50.0%;--w:97.0%"></i><i class="lantern-rib" style="--y:57.0%;--w:96.0%"></i><i class="lantern-rib" style="--y:64.0%;--w:93.1%"></i><i class="lantern-rib" style="--y:71.0%;--w:88.0%"></i><i class="lantern-rib" style="--y:78.0%;--w:80.4%"></i><i class="lantern-rib" style="--y:85.0%;--w:69.3%"></i><i class="lantern-rib" style="--y:92.0%;--w:52.6%"></i></span>
+                    <span class="lantern-texture"></span>
+                    <span class="lantern-face"><span class="lantern-calligraphy" lang="ja">日本</span></span>
+                    <span class="lantern-shade"></span>
+                    <span class="lantern-sheen"></span>
+                  </div>
+                  <span class="lantern-cap lantern-cap--bottom"></span>
+                  <span class="lantern-knob"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scene-vignette"></div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="container story-grid">
+        <figure class="portrait">
+            
+          <div class="portrait-frame">
+            <span class="portrait-glyph" lang="ja" aria-hidden="true">僕</span>
+            <span class="portrait-seal" lang="ja" aria-hidden="true">道</span>
+          </div>
+          <figcaption>山土炉さん</figcaption>
+        </figure>
+
+        <div class="story-copy">
+          <h2>My story</h2>
+          <p>Every learner’s road looks different. Mine began with [how you started learning Japanese], and it taught me that the best way forward is the one you can keep walking.</p>
+          <p>I built 僕の道 because I wanted a place that teaches the writing system the way I wish I had been taught: clearly, with sound and stroke order side by side, and without clutter.</p>
+          <p>Today the site covers hiragana and katakana, with kanji and extra study materials on the way. Add your own goals, background and plans here.</p>
+          <dl class="story-facts">
+            <div><dt>Based in</dt><dd>[TBILISI, GEORGIA]</dd></div>
+
+            <div><dt>Studying since</dt><dd>[2019]</dd></div>
+
+            <div><dt>Write to me</dt><dd><a href="mailto:sandrikkacadze2004@gmail.com">sandrikkacadze2004@gmail.com</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="meaning" id="meaning">
+      <div class="container">
+        <header class="section-head">
+          <h2>What 僕の道 means</h2>
+          <p>Three characters, one idea.</p>
+        </header>
+
+        <ul class="meaning-list">
+          <li><span class="meaning-glyph" lang="ja">僕</span><span class="meaning-ro">boku</span><span class="meaning-en">I, me (informal)</span></li>
+          <li><span class="meaning-glyph" lang="ja">の</span><span class="meaning-ro">no</span><span class="meaning-en">of, ’s (possessive)</span></li>
+          <li><span class="meaning-glyph" lang="ja">道</span><span class="meaning-ro">michi, dō</span><span class="meaning-en">road, way</span></li>
+        </ul>
+        <p class="meaning-note">Together they say “my way”: a road that belongs to the person walking it.</p>
+      </div>
+    </section>
+
+    <section class="principles" id="principles">
+      <div class="container">
+        <header class="section-head">
+          <h2>What guides this site</h2>
+          <p>Three ideas shape every page.</p>
+        </header>
+
+        <div class="principles-grid">
+          <article>
+            <h3>Clarity first</h3>
+            <p>One idea at a time, in a calm layout, so nothing gets in the way of the character you are learning.</p>
+          </article>
+          <article>
+            <h3>Learn by doing</h3>
+            <p>Hear it, watch the strokes, then test yourself. Each step uses a different part of memory.</p>
+          </article>
+          <article>
+            <h3>Your own pace</h3>
+            <p>There is no schedule to keep up with. Come back whenever you are ready and continue from where you stopped.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-inner">
+        <div class="cta-copy">
+          <h2>Ready to take the first step?</h2>
+          <p>Begin with hiragana, or write to me with questions and ideas.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-light" href="hira.html">Start learning</a>
+          <a class="btn btn-outline-light" href="mailto:your@email.com">Say hello</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-watermark" aria-hidden="true">僕の道</div>
+
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="僕の道 My Way, home">
+          <span class="brand-jp">僕の道</span>
+          <span class="brand-en">My Way</span>
+        </a>
+        <p>A short sentence about the project goes here. Tell visitors who made this site and why.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Learn">
+        <h4>Learn</h4>
+        <a href="hira.html">Hiragana</a>
+        <a href="kata.html">Katakana</a>
+        <a href="kanji.html">Kanji</a>
+        <a href="materials.html">Other Materials</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="About">
+        <h4>About</h4>
+        <a href="about.html" aria-current="page">About me</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy</a>
+      </nav>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="mailto:sandrikkacadze2004@gmail.com">sandrikkacadze2004@gmail.com</a>
+        <a href="https://www.instagram.com/sandrokacadze5/#">Instagram - sandrokacadze5</a>
+        <a href="https://github.com/">GitHub</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> 僕の道 My Way. Your name here.</p>
+      <p lang="ja">一歩ずつ、自分の道を。</p>
+    </div>
+  </footer>
+
+  <script src="about.js"></script>
+</body>
+</html>
