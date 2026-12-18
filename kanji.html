@@ -1,36 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>漢字 kanji | 僕の道 My Way </title>
-     <meta name="description" content="Learn kanji by JLPT level with meanings, readings, audio, animated stroke order and example words on 僕の道 (My Way).">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>漢字 Kanji | 僕の道 My Way</title>
+  <meta name="description" content="Learn kanji by JLPT level with meanings, readings, audio, animated stroke order and example words on 僕の道 (My Way).">
   <meta name="theme-color" content="#030a06">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="kanji.css">
-
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="sakura" aria-hidden="true"></canvas>
 
-    <a class="skip-link" href="#main">Skip to content</a>
-    <canvas id="sakura" aria-hidden="true"></canvas>
-
-    <header class="site-header" id="siteHeader">
-        <div class="header-inner">
-
-        <a class="brand" href="index.html" aria-label="僕の道 My Way, home">
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="僕の道 My Way, home">
         <span class="brand-jp">僕の道</span>
         <span class="brand-en">My Way</span>
       </a>
-
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
-
         <span></span><span></span><span></span>
       </button>
-
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <a href="hira.html">Hiragana</a>
         <a href="kata.html">Katakana</a>
@@ -38,23 +31,17 @@
         <a href="materials.html">Other Materials</a>
       </nav>
     </div>
-</header>
+  </header>
 
-<!-- MAIN------------------- -->
-
-<main id="main">
+  <main id="main">
     <section class="hero hero--page">
-
       <div class="hero-art" aria-hidden="true">
-
         <div class="hero-sun"></div>
         <div class="hero-vertical">漢字</div>
       </div>
 
       <div class="hero-copy">
-
         <p class="hero-kicker"><span>道は続く</span></p>
-
         <h1 class="hero-title">
           <span class="line"><span>Learn kanji,</span></span>
           <span class="line"><span>one meaning at a time.</span></span>
@@ -141,8 +128,7 @@
       </div>
     </section>
 
-
-     <section class="check" id="check">
+    <section class="check" id="check">
       <div class="container check-grid">
         <div class="check-copy">
           <h2>Test yourself</h2>
@@ -219,10 +205,9 @@
         <div class="tree tree-4" style="--d:-5s"></div>
       </div>
     </section>
-</main>
+  </main>
 
-
-<template id="treeTemplate">
+  <template id="treeTemplate">
     <svg class="tree-svg" viewBox="0 0 400 420" focusable="false" aria-hidden="true">
       <g class="tree-sway">
         <path d="M172 420 C190 390 193 340 195 290 L209 290 C211 340 216 390 232 420 Z" fill="#1f6b3d"/>
@@ -301,12 +286,7 @@
     </svg>
   </template>
 
-
-  <!-- FOOTER------------------ -->
-
-
   <footer class="site-footer">
-
     <div class="footer-watermark" aria-hidden="true">僕の道</div>
 
     <div class="container footer-grid">
@@ -315,24 +295,18 @@
           <span class="brand-jp">僕の道</span>
           <span class="brand-en">My Way</span>
         </a>
-        
-        <p>A short sentence about the project goes here. Tell visitors who made this site and why.</p>
+        <p>Site was made by - 山土炉さん.</p>
       </div>
 
       <nav class="footer-col" aria-label="Learn">
         <h4>Learn</h4>
-
         <a href="hira.html">Hiragana</a>
-
         <a href="kata.html">Katakana</a>
-
         <a href="kanji.html">Kanji</a>
-
         <a href="materials.html">Other Materials</a>
       </nav>
 
       <nav class="footer-col" aria-label="About">
-
         <h4>About</h4>
         <a href="about.html">About me</a>
         <a href="#">Contact</a>
@@ -340,29 +314,24 @@
       </nav>
 
       <div class="footer-col">
-
         <h4>Connect</h4>
         <a href="mailto:sandrikkacadze2004@gmail.com">sandrikkacadze2004@gmail.com</a>
-        
-        <a href="https://www.instagram.com/sandrokacadze5/#">Instagram - sandrokacadze5 </a>
+        <a href="https://www.instagram.com/sandrokacadze5/">Instagram - sandrokacadze5 </a>
         <a href="https://github.com/">GitHub</a>
       </div>
     </div>
 
     <div class="container footer-bottom">
-         <div class="footer-credit">Stroke order data from <a href="http://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</div>
-      <p>© <span id="year">2026</span> 僕の道 My Way. 山土炉さん.</p>
+      <div class="footer-credit">Stroke order data from <a href="http://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</div>
+      <p>© <span id="year">2026</span> 僕の道 My Way. Your name here.</p>
       <p lang="ja">一歩ずつ、自分の道を。</p>
     </div>
   </footer>
 
-
-<script src="kanji.js"></script>
-
-
-
-
-
-
+  <script src="kanji-n5.js"></script>
+  <script src="kanji-strokes-n5.js"></script>
+  <script src="kanji-n4.js"></script>
+  <script src="kanji-strokes-n4.js"></script>
+  <script src="kanji.js"></script>
 </body>
 </html>

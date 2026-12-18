@@ -155,17 +155,28 @@
     n4: { label: "N4", scripts: ["js/kanji-n4.js", "js/kanji-strokes-n4.js"] }
   };
   const loading = {};
-  const loadScript = (src) => new Promise((resolve, reject) => {
+  const strokesOk = {};
+  const loadScript = (src) => new Promise((resolve) => {
     const tag = document.createElement("script");
     tag.src = src;
-    tag.onload = resolve;
-    tag.onerror = () => reject(new Error("Could not load " + src));
+    tag.onload = () => resolve(true);
+    tag.onerror = () => resolve(false);
     document.head.appendChild(tag);
   });
+  const hasData = (key) => Boolean(window.KANJI_DATA && window.KANJI_DATA[key] && window.KANJI_DATA[key].length);
+  const hasStrokes = (key) => hasData(key) && Boolean(window.KANJI_STROKES && window.KANJI_STROKES[window.KANJI_DATA[key][0].k]);
   const loadLevel = (key) => {
     if (!loading[key]) {
-      loading[key] = Promise.all(LEVELS[key].scripts.map(loadScript)).then(() => window.KANJI_DATA[key]);
-      loading[key].catch(() => { loading[key] = null; });
+      const [dataSrc, strokeSrc] = LEVELS[key].scripts;
+      const dataReady = hasData(key) ? Promise.resolve(true) : loadScript(dataSrc);
+      loading[key] = dataReady.then((dataOk) => {
+        if (!dataOk || !hasData(key)) return null;
+        return (hasStrokes(key) ? Promise.resolve(true) : loadScript(strokeSrc)).then((ok) => {
+          strokesOk[key] = ok && hasStrokes(key);
+          return window.KANJI_DATA[key];
+        });
+      });
+      loading[key].then((data) => { if (!data) loading[key] = null; });
     }
     return loading[key];
   };
@@ -197,7 +208,8 @@
   };
   if (synth) {
     findVoice();
-    synth.addEventListener("voiceschanged", findVoice);
+    if (synth.addEventListener) synth.addEventListener("voiceschanged", findVoice);
+    else synth.onvoiceschanged = findVoice;
   } else {
     audioNote.textContent = "Audio is not supported in this browser.";
   }
@@ -222,7 +234,7 @@
   const playStrokes = () => {
     anims.forEach((a) => a.cancel());
     anims = [];
-    if (reduceMotion) return;
+    if (reduceMotion || !wLive.children.length || !wLive.children[0].animate) return;
     const count = wLive.children.length;
     const duration = count > 12 ? 380 : 560;
     const gap = count > 12 ? 90 : 160;
@@ -239,7 +251,7 @@
     wLive.textContent = "";
     wNums.textContent = "";
     byId("writer").setAttribute("aria-label", "Stroke order for " + ch);
-    byId("dStrokes").textContent = data ? (data.p.length === 1 ? "1 stroke" : data.p.length + " strokes") : "";
+    byId("dStrokes").textContent = data ? (data.p.length === 1 ? "1 stroke" : data.p.length + " strokes") : (strokesOk[levelKey] === false ? "Stroke data not found (" + LEVELS[levelKey].scripts[1] + ")" : "");
     if (!data) return;
     data.p.forEach((d, i) => {
       wGhost.appendChild(svgEl("path", { d }));
@@ -463,17 +475,22 @@
     resultCount.textContent = "Loading…";
     return loadLevel(key).then((data) => {
       if (levelKey !== key) return;
+      if (!data) {
+        items = [];
+        cells = [];
+        shown = [];
+        grid.textContent = "";
+        resultCount.textContent = "Could not load " + LEVELS[key].scripts[0] + ". Check that the js folder is next to kanji.html and contains all the kanji data files.";
+        return;
+      }
       items = prepare(data);
       setCounts(key, items.length);
       searchInput.value = "";
       current = -1;
       renderGrid();
-      choose(0);
+      try { choose(0); } catch (err) { console.error(err); }
       question = -1;
-      nextQuestion();
-    }).catch(() => {
-      grid.textContent = "";
-      resultCount.textContent = "The kanji data could not be loaded. Check your connection and try again.";
+      try { nextQuestion(); } catch (err) { console.error(err); }
     });
   };
 
@@ -496,8 +513,12 @@
   byId("detailClose").addEventListener("click", () => setSheet(false));
   backdrop.addEventListener("click", () => setSheet(false));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setSheet(false); });
-  desktop.addEventListener("change", () => setSheet(false));
+  if (desktop.addEventListener) desktop.addEventListener("change", () => setSheet(false));
+  else if (desktop.addListener) desktop.addListener(() => setSheet(false));
 
-  showLevel("n5");
-  loadLevel("n4").then((data) => setCounts("n4", data.length)).catch(() => {});
+  showLevel("n5").catch((err) => {
+    console.error(err);
+    resultCount.textContent = "Script error: " + err.message;
+  });
+  loadLevel("n4").then((data) => { if (data) setCounts("n4", data.length); });
 })();
