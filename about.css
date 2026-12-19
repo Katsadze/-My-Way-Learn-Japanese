@@ -402,7 +402,7 @@ main { overflow-x: clip; }
   aspect-ratio: 4 / 5;
   border: 1px solid var(--line);
   border-radius: 28px 4px 28px 4px;
-  background: radial-gradient(circle at 50% 35%, rgba(200, 16, 46, 0.1), transparent 70%), url(Screenshot\ 2026-12-16\ 140419.png);
+  background: radial-gradient(circle at 50% 35%, rgba(200, 16, 46, 0.1), transparent 70%), url(picture);
   box-shadow: 0 30px 60px -34px rgba(27, 21, 18, 0.4);
 }
 .portrait-glyph { font-family: var(--font-jp); font-weight: 800; font-size: 9rem; line-height: 1; color: rgba(200, 16, 46, 0.18); }
