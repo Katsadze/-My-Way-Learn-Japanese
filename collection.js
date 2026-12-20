@@ -10,7 +10,7 @@
 const SITE_CONFIG = {
   /* Set to true after you add artwork to the /images folders.
      While false, designed placeholders are shown and no image is requested. */
-  useLocalImages: false,
+  useLocalImages: true,
   /* Shows a small "Draft wording" tag next to the personal sections that
      still need your confirmation. Set an entry's reviewStatus to "confirmed"
      to remove the tag for that entry, or set this to false to hide all tags. */
