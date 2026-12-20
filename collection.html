@@ -1,47 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anime &amp; Manga Collection | 僕の道 My Way</title>
-
-    <meta name="description" content="My personal anime and manga archive: ranked favorites, reviews, themes and a searchable collection of 40 titles.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime &amp; Manga Collection | 僕の道 My Way</title>
+  <meta name="description" content="My personal anime and manga archive: ranked favorites, reviews, themes and a searchable collection of 40 titles.">
   <meta name="theme-color" content="#050404">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-
   <link rel="stylesheet" href="collection.css">
+
+  <script src="collection.js" defer></script>
 
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="sakura" aria-hidden="true"></canvas>
 
-<a class="skip-link" href="#main">Skip to content</a>
-
-<canvas id="sakura" aria-hidden="true"></canvas>
-
-<!-- HEADER---------------- -->
-
-<header class="site-header" id="siteHeader">
-
+  <header class="site-header" id="siteHeader">
     <div class="header-inner">
-
       <a class="brand" href="index.html" aria-label="僕の道 My Way, home">
         <span class="brand-jp">僕の道</span>
         <span class="brand-en">My Way</span>
       </a>
       <nav class="main-nav" id="mainNav" aria-label="Main">
-
         <a href="hira.html">Hiragana</a>
         <a href="kata.html">Katakana</a>
         <a href="kanji.html">Kanji</a>
         <a href="materials.html">Other Materials</a>
         <a href="collection.html" aria-current="page">Anime &amp; Manga</a>
       </nav>
-
       <div class="header-actions">
-
         <button type="button" class="icon-btn" id="searchToggle" aria-label="Search the collection"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
         <button type="button" class="icon-btn" id="savedToggle" aria-label="Open saved collection, 0 titles saved"><i class="fa-regular fa-bookmark" aria-hidden="true"></i><span class="count-badge" id="savedCount" hidden>0</span></button>
         <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
@@ -51,28 +42,18 @@
     </div>
   </header>
 
-
-  <!-- MAIN------------------ -->
-
   <main id="main">
     <section class="hero" id="hero" aria-labelledby="heroTitle">
-
       <div class="hero-slides" id="heroSlides"></div>
-
       <div class="hero-overlay" aria-hidden="true"></div>
-
       <div class="container hero-inner">
-
         <div class="hero-copy">
-
           <p class="hero-kicker"><span lang="ja">私のコレクション</span><small>MY PERSONAL COLLECTION</small></p>
-
           <h1 class="hero-title" id="heroTitle">
             <span class="line"><span>MY <em>ANIME</em></span></span>
             <span class="line"><span>&amp; <em>MANGA</em></span></span>
             <span class="line"><span>ARCHIVE</span></span>
           </h1>
-
           <p class="hero-text">A collection of stories that shaped my imagination, challenged my perspective, and introduced me to unforgettable characters, extraordinary worlds, and the darker complexities of human nature.</p>
           <div class="hero-actions">
             <a class="btn btn-solid" href="#collection">Explore Collection</a>
@@ -86,14 +67,10 @@
       </div>
 
       <div class="hero-controls" id="heroControls" hidden>
-
         <span class="hero-counter" id="heroCounter">01 / 01</span>
         <div class="hero-dots" id="heroDots"></div>
-
         <button type="button" class="icon-btn" id="heroPrev" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-
         <button type="button" class="icon-btn" id="heroToggle" aria-label="Pause slideshow"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
-
         <button type="button" class="icon-btn" id="heroNext" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
       </div>
 
@@ -127,9 +104,7 @@
     </section>
 
     <section class="section reflection" id="about" aria-labelledby="aboutTitle">
-
       <div class="container reflection-grid">
-
         <div class="collage reveal" id="collage" aria-hidden="true">
           <div class="collage-panel collage-panel--a"></div>
           <div class="collage-panel collage-panel--b"></div>
@@ -137,27 +112,20 @@
           <span class="collage-mark" lang="ja">物語</span>
         </div>
         <div class="reflection-copy reveal">
-
           <p class="section-jp" lang="ja">物語が教えてくれたこと</p>
-
           <h2 class="section-title" id="aboutTitle">Beyond Entertainment</h2>
           <p class="lead">For me, anime and manga are more than a way to pass time. They let me explore perspectives far from my own, spend time with complicated people, and meet ideas about morality, identity, ambition, sacrifice and the meaning of humanity in a form I can return to again and again.</p>
-
           <p>I am drawn to stories that do not hurry to explain themselves: a patient thriller, a villain whose logic is almost convincing, a hero whose strength is a quiet refusal to give up. Good storytelling asks me to think, and the best stories keep asking long after the final page or the final episode.</p>
-
           <p>This archive is my way of keeping those stories together. It is a personal collection, written from my own point of view, and it will keep growing as I discover more works worth talking about.</p>
-
           <blockquote class="pull-quote"><p>“Some stories end on the final page. Others remain with us for a lifetime.”</p></blockquote>
         </div>
       </div>
     </section>
 
-
     <section class="section favorites" id="favorites" aria-labelledby="favoritesTitle">
       <div class="container">
         <header class="section-head section-head--row reveal">
           <div>
-
             <p class="section-jp" lang="ja">お気に入りの作品</p>
             <h2 class="section-title" id="favoritesTitle">My All-Time Favorites</h2>
             <p class="section-note" id="favoritesNote"></p>
@@ -176,36 +144,27 @@
           <p class="section-note">Search, filter and sort every title. Open any card for my full notes.</p>
         </header>
 
-     <div class="toolbar" role="search">
+        <div class="toolbar" role="search">
           <label class="search-field">
             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
             <span class="visually-hidden">Search the collection</span>
             <input type="search" id="searchInput" placeholder="Search title, genre, author or studio" autocomplete="off" spellcheck="false">
           </label>
           <div class="segmented" role="group" aria-label="Filter by type">
-
             <button type="button" data-filter="all" aria-pressed="true">All</button>
-
             <button type="button" data-filter="Anime" aria-pressed="false">Anime</button>
-
             <button type="button" data-filter="Manga" aria-pressed="false">Manga</button>
-
             <button type="button" data-filter="favorites" aria-pressed="false">Favorites</button>
           </div>
-
           <label class="select-field"><span>Genre</span><select id="genreSelect"></select></label>
-
           <label class="select-field"><span>Sort</span><select id="sortSelect"></select></label>
-
           <div class="view-toggle" role="group" aria-label="Choose layout">
             <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid layout"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i></button>
-
             <button type="button" data-view="list" aria-pressed="false" aria-label="List layout"><i class="fa-solid fa-list" aria-hidden="true"></i></button>
           </div>
         </div>
 
         <div class="toolbar-meta">
-
           <p class="result-count" id="resultCount" role="status" aria-live="polite"></p>
           <div class="active-theme" id="activeTheme" hidden>
             <span>Theme: <strong class="active-theme-label"></strong></span>
@@ -217,7 +176,6 @@
         <div class="collection-grid" id="collectionGrid" data-view="grid"></div>
 
         <div class="empty-state" id="emptyState" hidden>
-
           <i class="fa-solid fa-ghost" aria-hidden="true"></i>
           <h3>No titles match your search</h3>
           <p>Try a different spelling, remove a filter, or search by genre or author instead.</p>
@@ -244,9 +202,7 @@
 
     <section class="section themes" id="themes" aria-labelledby="themesTitle">
       <div class="container">
-
         <header class="section-head reveal">
-
           <p class="section-jp" lang="ja">物語に込められた思想</p>
           <h2 class="section-title" id="themesTitle">The Ideas Behind the Stories</h2>
           <p class="section-note">The recurring questions that pull me toward these works. Select a theme to see the titles that explore it.</p>
@@ -256,12 +212,8 @@
     </section>
 
     <section class="quote" id="quote" aria-label="Closing quotation">
-
       <div class="quote-bg" aria-hidden="true"></div>
-
       <div class="container quote-inner reveal">
-
-
         <p class="quote-jp" lang="ja">物語は心に残る</p>
         <blockquote><p>“Every story reveals something about the world. The greatest ones reveal something about ourselves.”</p></blockquote>
         <span class="quote-line" aria-hidden="true"></span>
@@ -269,10 +221,7 @@
     </section>
   </main>
 
-<!-- FOOTER------------------- -->
-
-
-<footer class="site-footer">
+  <footer class="site-footer">
     <div class="footer-watermark" aria-hidden="true">僕の道</div>
 
     <div class="container footer-grid">
@@ -325,30 +274,21 @@
 
   <dialog class="modal" id="detailsModal" aria-labelledby="modalTitle">
     <div class="modal-shell">
-
       <header class="modal-bar">
-
         <div class="modal-nav">
-
           <button type="button" class="icon-btn" data-action="modal-prev" aria-label="Previous title"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-
           <span class="modal-counter" id="modalCounter" aria-label="Position in the current list">01 / 01</span>
-
           <button type="button" class="icon-btn" data-action="modal-next" aria-label="Next title"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
         </div>
-
         <button type="button" class="icon-btn modal-close" data-action="modal-close" aria-label="Close details" autofocus><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </header>
-
       <div class="modal-scroll"><div id="modalBody"></div></div>
     </div>
   </dialog>
 
   <dialog class="modal modal--saved" id="savedModal" aria-labelledby="savedTitle">
     <div class="modal-shell">
-
       <header class="modal-bar">
-
         <h2 class="saved-title" id="savedTitle">Saved collection <span id="savedTitleCount"></span></h2>
         <button type="button" class="icon-btn modal-close" data-action="saved-close" aria-label="Close saved collection" autofocus><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </header>
@@ -358,7 +298,5 @@
 
   <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
   <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
-
-<script src="collection.js"></script>
 </body>
 </html>

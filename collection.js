@@ -17,15 +17,11 @@ const SITE_CONFIG = {
   showDraftNotices: true,
   heroInterval: 7000,
   heroSlides: [
-    { src: "images/hero/hero-01.webp", alt: "Atmospheric artwork from my favourite anime and manga" },
-
-    { src: "images/hero/hero-02.webp", alt: "Atmospheric artwork from my favourite anime and manga" },
-
-    { src: "images/hero/hero-03.webp", alt: "Atmospheric artwork from my favourite anime and manga" },
-
-    { src: "images/hero/hero-04.webp", alt: "Atmospheric artwork from my favourite anime and manga" },
-    
-    { src: "images/hero/hero-05.webp", alt: "Atmospheric artwork from my favourite anime and manga" }
+    { src: "jujutsu-kaisen (5).webp", alt: "Atmospheric artwork from my favourite anime and manga" },
+    { src: "detective-conan.webp", alt: "Atmospheric artwork from my favourite anime and manga" },
+    { src: "hunter-x-hunter (4).webp", alt: "Atmospheric artwork from my favourite anime and manga" },
+    { src: "solo-leveling.webp", alt: "Atmospheric artwork from my favourite anime and manga" },
+    { src: "pluto.webp", alt: "Atmospheric artwork from my favourite anime and manga" }
   ],
   storageKeys: { saved: "mywayCollectionSaved", view: "mywayCollectionView" }
 };
