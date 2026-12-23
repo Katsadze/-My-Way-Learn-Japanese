@@ -7,6 +7,63 @@
    4. App code      – rendering, filters, modal, bookmarks, animations
    ========================================================================== */
 
+// EDIT IMAGES HERE
+// Replace only the path inside the quotes on the right of each title ID.
+// Local paths start in the folder containing collection.html.
+// For a web image, paste the full direct URL inside the same quotes.
+// Example: "anime-monster": "https://example.com/monster.webp",
+// Keep the ID on the left unchanged. Use "" to show a placeholder.
+// Posters look best at 400 x 600 pixels or larger.
+const COVER_IMAGES = {
+  // ANIME COVERS
+  "anime-monster": "images/anime/monster.webp", // Monster
+  "anime-bleach": "images/anime/bleach.webp", // Bleach / Thousand-Year Blood War
+  "anime-jujutsu-kaisen": "images/anime/jujutsu-kaisen.webp", // Jujutsu Kaisen
+  "anime-death-note": "images/anime/death-note.webp", // Death Note
+  "anime-attack-on-titan": "images/anime/attack-on-titan.webp", // Attack on Titan
+  "anime-naruto-shippuden": "images/anime/naruto-shippuden.webp", // Naruto Shippuden
+  "anime-one-piece": "images/anime/one-piece.webp", // One Piece
+  "anime-hunter-x-hunter": "images/anime/hunter-x-hunter.webp", // Hunter × Hunter (2011)
+  "anime-vinland-saga": "images/anime/vinland-saga.webp", // Vinland Saga
+  "anime-solo-leveling": "images/anime/solo-leveling.webp", // Solo Leveling
+  "anime-tokyo-ghoul": "images/anime/tokyo-ghoul.webp", // Tokyo Ghoul
+  "anime-code-geass": "images/anime/code-geass.webp", // Code Geass: Lelouch of the Rebellion
+  "anime-demon-slayer": "images/anime/demon-slayer.webp", // Demon Slayer: Kimetsu no Yaiba
+  "anime-psycho-pass": "images/anime/psycho-pass.webp", // Psycho-Pass
+  "anime-detective-conan": "images/anime/detective-conan.webp", // Detective Conan
+  "anime-classroom-of-the-elite": "images/anime/classroom-of-the-elite.webp", // Classroom of the Elite
+  "anime-dragon-ball-z": "images/anime/dragon-ball-z.webp", // Dragon Ball Z
+  "anime-akame-ga-kill": "images/anime/akame-ga-kill.webp", // Akame ga Kill!
+  "anime-bungo-stray-dogs": "images/anime/bungo-stray-dogs.webp", // Bungo Stray Dogs
+  "anime-sakamoto-days": "images/anime/sakamoto-days.webp", // Sakamoto Days
+  // MANGA COVERS
+  "manga-tokyo-ghoul": "images/manga/tokyo-ghoul.webp", // Tokyo Ghoul / Tokyo Ghoul:re
+  "manga-berserk": "images/manga/berserk.webp", // Berserk
+  "manga-20th-century-boys": "images/manga/20th-century-boys.webp", // 20th Century Boys
+  "manga-monster": "images/manga/monster.webp", // Monster
+  "manga-vagabond": "images/manga/vagabond.webp", // Vagabond
+  "manga-jujutsu-kaisen": "images/manga/jujutsu-kaisen.webp", // Jujutsu Kaisen
+  "manga-bleach": "images/manga/bleach.webp", // Bleach
+  "manga-sakamoto-days": "images/manga/sakamoto-days.webp", // Sakamoto Days
+  "manga-one-piece": "images/manga/one-piece.webp", // One Piece
+  "manga-vinland-saga": "images/manga/vinland-saga.webp", // Vinland Saga
+  "manga-death-note": "images/manga/death-note.webp", // Death Note
+  "manga-chainsaw-man": "images/manga/chainsaw-man.webp", // Chainsaw Man
+  "manga-attack-on-titan": "images/manga/attack-on-titan.webp", // Attack on Titan
+  "manga-oyasumi-punpun": "images/manga/oyasumi-punpun.webp", // Oyasumi Punpun
+  "manga-pluto": "images/manga/pluto.webp", // Pluto
+  "manga-the-climber": "images/manga/the-climber.webp", // The Climber
+  "manga-usogui": "images/manga/usogui.webp", // Usogui
+  "manga-naruto": "images/manga/naruto.webp", // Naruto
+  "manga-hunter-x-hunter": "images/manga/hunter-x-hunter.webp", // Hunter × Hunter
+  "manga-moriarty-the-patriot": "images/manga/moriarty-the-patriot.webp", // Moriarty the Patriot
+};
+
+// OPTIONAL CHARACTER PORTRAITS
+// Inside a title's object, just below its id line, add a property like this:
+// favoriteCharacters: [{ name: "Johan Liebert", image: "images/characters/johan-liebert.webp" }],
+// Supply your own portrait file or direct image URL. No portraits are included.
+
 const SITE_CONFIG = {
   /* Set to true after you add artwork to the /images folders.
      While false, designed placeholders are shown and no image is requested. */
@@ -16,12 +73,13 @@ const SITE_CONFIG = {
      to remove the tag for that entry, or set this to false to hide all tags. */
   showDraftNotices: true,
   heroInterval: 7000,
+  // HERO SLIDESHOW: replace each src value with a wide image path or URL.
   heroSlides: [
-    { src: "jujutsu-kaisen (5).webp", alt: "Atmospheric artwork from my favourite anime and manga" },
-    { src: "detective-conan.webp", alt: "Atmospheric artwork from my favourite anime and manga" },
-    { src: "hunter-x-hunter (4).webp", alt: "Atmospheric artwork from my favourite anime and manga" },
-    { src: "solo-leveling.webp", alt: "Atmospheric artwork from my favourite anime and manga" },
-    { src: "pluto.webp", alt: "Atmospheric artwork from my favourite anime and manga" }
+    { src: "one-piece (7).webp", alt: "Atmospheric artwork from my favourite anime and manga" },
+    { src: "moriarty-the-patriot.webp", alt: "Atmospheric artwork from my favourite anime and manga" },
+    { src: "bleach (2).webp", alt: "Atmospheric artwork from my favourite anime and manga" },
+    { src: "berserk.webp", alt: "Atmospheric artwork from my favourite anime and manga" },
+    { src: "20th-century-boys.webp", alt: "Atmospheric artwork from my favourite anime and manga" }
   ],
   storageKeys: { saved: "mywayCollectionSaved", view: "mywayCollectionView" }
 };
@@ -60,8 +118,8 @@ const THEMES = {
    -------------------------------------------------------------------------- */
 const collection = [
   /* ---------- ANIME ---------- */
-  {
-    id: "anime-monster", title: "Monster", japaneseTitle: "MONSTER モンスター", alternativeTitles: ["Monster (2004)"],
+  { 
+    id: "anime-monster", coverImage: "https://m.media-amazon.com/images/M/MV5BYzU2MWQ5NGQtYmNlMC00ZjJkLWJmODItZDM5MDM3YmUyMWJkXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg", title: "Monster", japaneseTitle: "MONSTER モンスター", alternativeTitles: ["Monster (2004)"],
     type: "Anime", year: 2004, genres: ["Thriller", "Mystery", "Psychological", "Drama"], themes: ["morality-justice", "human-nature", "identity-existence"],
     author: "Naoki Urasawa", studio: "Madhouse", episodes: 74, status: "Completed (2004–2005)", favorite: true, rank: 1,
     pitch: "A slow, patient thriller that treats evil as a question instead of a spectacle.",
@@ -75,7 +133,7 @@ const collection = [
     verdict: "A masterclass in slow-burn suspense and the anime I would recommend first to anyone who wants a thriller with real moral weight."
   },
   {
-    id: "anime-bleach", title: "Bleach / Thousand-Year Blood War", japaneseTitle: "BLEACH ブリーチ / 千年血戦篇", alternativeTitles: ["Bleach", "Bleach: Thousand-Year Blood War", "TYBW"],
+    id: "anime-bleach", coverImage: "https://m.media-amazon.com/images/M/MV5BMjgyM2QzMjAtOGZjOS00OGFkLTkxZGYtMDJjZGM5MzIzYmM3XkEyXkFqcGc@._V1_.jpg", title: "Bleach / Thousand-Year Blood War", japaneseTitle: "BLEACH ブリーチ / 千年血戦篇", alternativeTitles: ["Bleach", "Bleach: Thousand-Year Blood War", "TYBW"],
     type: "Anime", year: 2004, genres: ["Action", "Supernatural", "Adventure"], themes: ["freedom-sacrifice", "identity-existence", "ambition-power"],
     author: "Tite Kubo", studio: "Pierrot", episodes: "366 + 50", status: "Completed (2004–2012, 2022–2026)", favorite: true, rank: 2,
     pitch: "Style, heartbreak and a final war that finally got the adaptation it deserved.",
@@ -89,7 +147,7 @@ const collection = [
     verdict: "A stylish, emotional and beautifully animated story that rewards patience, especially in its final war."
   },
   {
-    id: "anime-jujutsu-kaisen", title: "Jujutsu Kaisen", japaneseTitle: "呪術廻戦", alternativeTitles: ["JJK", "Sorcery Fight"],
+    id: "anime-jujutsu-kaisen", coverImage: "https://m.media-amazon.com/images/M/MV5BMjBlNTExMDAtMWZjZi00MDc5LWFkMjgtZDU0ZWQ5ODk3YWY5XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg", title: "Jujutsu Kaisen", japaneseTitle: "呪術廻戦", alternativeTitles: ["JJK", "Sorcery Fight"],
     type: "Anime", year: 2020, genres: ["Dark Fantasy", "Action", "Supernatural"], themes: ["freedom-sacrifice", "human-nature"],
     author: "Gege Akutami", studio: "MAPPA", episodes: 59, status: "Season 4 in production", favorite: true, rank: 3,
     pitch: "Brutal, inventive fights built on a grim idea of what a good death looks like.",
@@ -103,7 +161,7 @@ const collection = [
     verdict: "Kinetic, dark and intelligently structured, it stands among the strongest action anime of recent years."
   },
   {
-    id: "anime-death-note", title: "Death Note", japaneseTitle: "DEATH NOTE デスノート", alternativeTitles: [],
+    id: "anime-death-note", coverImage: "https://m.media-amazon.com/images/M/MV5BYTgyZDhmMTEtZDFhNi00MTc4LTg3NjUtYWJlNGE5Mzk2NzMxXkEyXkFqcGc@._V1_.jpg", title: "Death Note", japaneseTitle: "DEATH NOTE デスノート", alternativeTitles: [],
     type: "Anime", year: 2006, genres: ["Psychological", "Thriller", "Supernatural", "Mystery"], themes: ["morality-justice", "psychological-warfare", "ambition-power"],
     author: "Tsugumi Ohba, Takeshi Obata", studio: "Madhouse", episodes: 37, status: "Completed (2006–2007)", favorite: true, rank: 4,
     pitch: "A duel of minds where every move is a calculation and every victory feels uneasy.",
@@ -117,7 +175,7 @@ const collection = [
     verdict: "A defining psychological thriller, tense, stylish and endlessly debatable."
   },
   {
-    id: "anime-attack-on-titan", title: "Attack on Titan", japaneseTitle: "進撃の巨人", alternativeTitles: ["Shingeki no Kyojin", "AoT", "SNK"],
+    id: "anime-attack-on-titan", coverImage: "https://m.media-amazon.com/images/M/MV5BZjliODY5MzQtMmViZC00MTZmLWFhMWMtMjMwM2I3OGY1MTRiXkEyXkFqcGc@._V1_.jpg", title: "Attack on Titan", japaneseTitle: "進撃の巨人", alternativeTitles: ["Shingeki no Kyojin", "AoT", "SNK"],
     type: "Anime", year: 2013, genres: ["Dark Fantasy", "Action", "Drama", "Mystery"], themes: ["freedom-sacrifice", "morality-justice", "human-nature"],
     author: "Hajime Isayama", studio: "Wit Studio, MAPPA", status: "Completed (2013–2023)", favorite: true, rank: 5,
     pitch: "A story that keeps changing its own questions and never lets the audience feel safe.",
@@ -131,7 +189,7 @@ const collection = [
     verdict: "Ambitious, dark and thought-provoking, a modern landmark that earns its reputation."
   },
   {
-    id: "anime-naruto-shippuden", title: "Naruto Shippuden", japaneseTitle: "NARUTO -ナルト- 疾風伝", alternativeTitles: ["Naruto: Shippuden", "Shippuden"],
+    id: "anime-naruto-shippuden", coverImage: "https://m.media-amazon.com/images/M/MV5BNTk3MDA1ZjAtNTRhYS00YzNiLTgwOGEtYWRmYTQ3NjA0NTAwXkEyXkFqcGc@._V1_.jpg", title: "Naruto Shippuden", japaneseTitle: "NARUTO -ナルト- 疾風伝", alternativeTitles: ["Naruto: Shippuden", "Shippuden"],
     type: "Anime", year: 2007, genres: ["Action", "Adventure", "Martial Arts", "Fantasy"], themes: ["identity-existence", "morality-justice", "freedom-sacrifice"],
     author: "Masashi Kishimoto", studio: "Pierrot", episodes: 500, status: "Completed (2007–2017)", favorite: false, rank: 6,
     shortDescription: "A grown-up Naruto returns to his village and faces the organisation hunting those who carry the tailed beasts, in a story about breaking cycles of hatred.",
@@ -144,7 +202,7 @@ const collection = [
     verdict: "Uneven at times, but its heart and its major arcs make it an essential long-form shonen."
   },
   {
-    id: "anime-one-piece", title: "One Piece", japaneseTitle: "ONE PIECE ワンピース", alternativeTitles: ["Wan Pīsu"],
+    id: "anime-one-piece", coverImage: "https://m.media-amazon.com/images/M/MV5BMTNjNGU4NTUtYmVjMy00YjRiLTkxMWUtNzZkMDNiYjZhNmViXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg", title: "One Piece", japaneseTitle: "ONE PIECE ワンピース", alternativeTitles: ["Wan Pīsu"],
     type: "Anime", year: 1999, genres: ["Adventure", "Fantasy", "Action", "Comedy"], themes: ["freedom-sacrifice", "ambition-power", "morality-justice"],
     author: "Eiichiro Oda", studio: "Toei Animation", status: "Ongoing", favorite: false, rank: 7,
     shortDescription: "Monkey D. Luffy sets out to find the legendary treasure One Piece and become King of the Pirates, gathering a loyal crew across a world of seas and secrets.",
@@ -157,7 +215,7 @@ const collection = [
     verdict: "An enormous, warm-hearted adventure whose ambition keeps growing."
   },
   {
-    id: "anime-hunter-x-hunter", title: "Hunter × Hunter (2011)", japaneseTitle: "HUNTER×HUNTER ハンターハンター", alternativeTitles: ["Hunter x Hunter", "HxH"],
+    id: "anime-hunter-x-hunter", coverImage: "https://m.media-amazon.com/images/M/MV5BYzYxOTlkYzctNGY2MC00MjNjLWIxOWMtY2QwYjcxZWIwMmEwXkEyXkFqcGc@._V1_.jpg", title: "Hunter × Hunter (2011)", japaneseTitle: "HUNTER×HUNTER ハンターハンター", alternativeTitles: ["Hunter x Hunter", "HxH"],
     type: "Anime", year: 2011, genres: ["Adventure", "Fantasy", "Action"], themes: ["psychological-warfare", "ambition-power", "morality-justice"],
     author: "Yoshihiro Togashi", studio: "Madhouse", episodes: 148, status: "Completed (2011–2014)", favorite: false, rank: 8,
     shortDescription: "Twelve-year-old Gon sets out to become a Hunter and find the father who left him, in a series that grows from a lively adventure into a sharp study of power.",
@@ -170,7 +228,7 @@ const collection = [
     verdict: "A brilliantly constructed adventure that grows steadily darker and smarter."
   },
   {
-    id: "anime-vinland-saga", title: "Vinland Saga", japaneseTitle: "ヴィンランド・サガ", alternativeTitles: [],
+    id: "anime-vinland-saga", coverImage: "https://m.media-amazon.com/images/M/MV5BNDA3MGNmZTEtMzFiMy00ZmViLThhNmQtMjQ4ZDc5MDEyN2U1XkEyXkFqcGc@._V1_.jpg", title: "Vinland Saga", japaneseTitle: "ヴィンランド・サガ", alternativeTitles: [],
     type: "Anime", year: 2019, genres: ["Historical", "Action", "Drama", "Adventure"], themes: ["human-nature", "freedom-sacrifice", "morality-justice"],
     author: "Makoto Yukimura", studio: "Wit Studio, MAPPA", episodes: 48, status: "Two seasons aired (2019, 2023)", favorite: false, rank: 9,
     shortDescription: "A young Viking driven by revenge grows into a very different person in a historical epic that questions what it truly means to be a warrior.",
@@ -183,7 +241,7 @@ const collection = [
     verdict: "Thoughtful, moving and unexpectedly profound, a standout of historical anime."
   },
   {
-    id: "anime-solo-leveling", title: "Solo Leveling", japaneseTitle: "俺だけレベルアップな件", alternativeTitles: ["Ore dake Level Up na Ken", "Only I Level Up"],
+    id: "anime-solo-leveling", coverImage: "https://m.media-amazon.com/images/M/MV5BOWM2NzcxZjEtYjFjNC00NzQwLTg4MzQtMDZjYzcwMTdmYmY4XkEyXkFqcGc@._V1_.jpg", title: "Solo Leveling", japaneseTitle: "俺だけレベルアップな件", alternativeTitles: ["Ore dake Level Up na Ken", "Only I Level Up"],
     type: "Anime", year: 2024, genres: ["Action", "Fantasy", "Adventure"], themes: ["ambition-power", "identity-existence"],
     author: "Chugong, Dubu (Redice Studio)", studio: "A-1 Pictures", status: "Two seasons aired (2024–2025)", favorite: false, rank: 10,
     shortDescription: "The weakest hunter in the world gains the ability to level up alone and rises through increasingly dangerous dungeons in a stylish power-fantasy adaptation.",
@@ -196,7 +254,7 @@ const collection = [
     verdict: "A slick and satisfying power fantasy with excellent production values."
   },
   {
-    id: "anime-tokyo-ghoul", title: "Tokyo Ghoul", japaneseTitle: "東京喰種トーキョーグール", alternativeTitles: ["Tokyo Ghoul √A", "Tokyo Ghoul:re"],
+    id: "anime-tokyo-ghoul",coverImage: "https://m.media-amazon.com/images/M/MV5BNmJkZjUyYjItNjM1MC00YTU1LTgwNjMtMDA4YjdlYzc4MWQzXkEyXkFqcGc@._V1_.jpg", title: "Tokyo Ghoul", japaneseTitle: "東京喰種トーキョーグール", alternativeTitles: ["Tokyo Ghoul √A", "Tokyo Ghoul:re"],
     type: "Anime", year: 2014, genres: ["Dark Fantasy", "Horror", "Psychological", "Action"], themes: ["identity-existence", "human-nature"],
     author: "Sui Ishida", studio: "Pierrot", episodes: 48, status: "Completed (2014–2018)", favorite: false, rank: 11,
     shortDescription: "A shy student is turned into a half-ghoul after a fateful encounter and must navigate two worlds that both fear him.",
@@ -209,7 +267,7 @@ const collection = [
     verdict: "Atmospheric and tragic, with a strong first season and a lasting emotional impression."
   },
   {
-    id: "anime-code-geass", title: "Code Geass: Lelouch of the Rebellion", japaneseTitle: "コードギアス 反逆のルルーシュ", alternativeTitles: ["Code Geass", "Hangyaku no Lelouch"],
+    id: "anime-code-geass", coverImage: "https://m.media-amazon.com/images/M/MV5BNTk4MWYwNmUtODFjNC00NWJhLWExNGYtMGU4YmRlNzEwOTY1XkEyXkFqcGc@._V1_.jpg", title: "Code Geass: Lelouch of the Rebellion", japaneseTitle: "コードギアス 反逆のルルーシュ", alternativeTitles: ["Code Geass", "Hangyaku no Lelouch"],
     type: "Anime", year: 2006, genres: ["Mecha", "Sci-Fi", "Drama", "Thriller"], themes: ["ambition-power", "morality-justice", "psychological-warfare"],
     author: "Gorō Taniguchi, Ichirō Ōkouchi (Sunrise)", studio: "Sunrise", episodes: 50, status: "Completed (2006–2008)", favorite: false, rank: 12,
     shortDescription: "An exiled prince gains the power to command anyone and launches a masked rebellion against a vast empire, using strategy as his greatest weapon.",
@@ -222,7 +280,7 @@ const collection = [
     verdict: "A gripping, theatrical strategy drama that remains endlessly rewatchable."
   },
   {
-    id: "anime-demon-slayer", title: "Demon Slayer: Kimetsu no Yaiba", japaneseTitle: "鬼滅の刃", alternativeTitles: ["Kimetsu no Yaiba"],
+    id: "anime-demon-slayer", coverImage: "https://m.media-amazon.com/images/M/MV5BMWU1OGEwNmQtNGM3MS00YTYyLThmYmMtN2FjYzQzNzNmNTE0XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg", title: "Demon Slayer: Kimetsu no Yaiba", japaneseTitle: "鬼滅の刃", alternativeTitles: ["Kimetsu no Yaiba"],
     type: "Anime", year: 2019, genres: ["Action", "Dark Fantasy", "Historical"], themes: ["human-nature", "freedom-sacrifice"],
     author: "Koyoharu Gotouge", studio: "Ufotable", status: "Ongoing (Infinity Castle film trilogy)", favorite: false, rank: 13,
     shortDescription: "After his family is killed and his sister is turned into a demon, Tanjiro joins the Demon Slayer Corps to find a cure and fight the monsters who destroyed his home.",
@@ -235,7 +293,7 @@ const collection = [
     verdict: "Visually breathtaking and emotionally direct, a showcase of what modern animation can do."
   },
   {
-    id: "anime-psycho-pass", title: "Psycho-Pass", japaneseTitle: "PSYCHO-PASS サイコパス", alternativeTitles: ["Psychopath"],
+    id: "anime-psycho-pass", coverImage: "https://m.media-amazon.com/images/M/MV5BNjQ1OTNkZGYtODVlMC00NWI0LWJiYjItMzM4M2U4NjY0ZTYwXkEyXkFqcGc@._V1_.jpg", title: "Psycho-Pass", japaneseTitle: "PSYCHO-PASS サイコパス", alternativeTitles: ["Psychopath"],
     type: "Anime", year: 2012, genres: ["Sci-Fi", "Crime", "Thriller", "Psychological"], themes: ["morality-justice", "psychological-warfare", "identity-existence"],
     author: "Production I.G (original story by Gen Urobuchi)", studio: "Production I.G", episodes: 22, status: "First season completed (2012–2013)", favorite: false, rank: 14,
     shortDescription: "In a future where a system measures every citizen’s mental state, a rookie inspector confronts a criminal the system cannot recognise.",
@@ -248,7 +306,7 @@ const collection = [
     verdict: "A sharp, cerebral dystopian thriller with ideas that remain relevant."
   },
   {
-    id: "anime-detective-conan", title: "Detective Conan", japaneseTitle: "名探偵コナン", alternativeTitles: ["Case Closed", "Meitantei Conan"],
+    id: "anime-detective-conan", coverImage: "https://m.media-amazon.com/images/M/MV5BNGNjMjVmODYtMGMzZi00MWUyLTk1ZDQtYzI2ZTk2MmYzYTZiXkEyXkFqcGc@._V1_.jpg", title: "Detective Conan", japaneseTitle: "名探偵コナン", alternativeTitles: ["Case Closed", "Meitantei Conan"],
     type: "Anime", year: 1996, genres: ["Mystery", "Crime", "Comedy"], themes: ["morality-justice", "identity-existence"],
     author: "Gosho Aoyama", studio: "TMS Entertainment", status: "Ongoing", favorite: false, rank: 15,
     shortDescription: "A teenage detective is shrunk into a child’s body and solves cases from the shadows while searching for the organisation responsible.",
@@ -261,7 +319,7 @@ const collection = [
     verdict: "A durable, intelligent detective series that has earned its decades-long run."
   },
   {
-    id: "anime-classroom-of-the-elite", title: "Classroom of the Elite", japaneseTitle: "ようこそ実力至上主義の教室へ", alternativeTitles: ["Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e", "COTE"],
+    id: "anime-classroom-of-the-elite", coverImage: "https://m.media-amazon.com/images/M/MV5BMDg3MGVhNWUtYTQ2NS00ZDdiLTg5MTMtZmM5MjUzN2IxN2I4XkEyXkFqcGc@._V1_.jpg", title: "Classroom of the Elite", japaneseTitle: "ようこそ実力至上主義の教室へ", alternativeTitles: ["Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e", "COTE"],
     type: "Anime", year: 2017, genres: ["Psychological", "Drama", "Thriller"], themes: ["psychological-warfare", "ambition-power", "human-nature"],
     author: "Shōgo Kinugasa", studio: "Lerche", status: "Four seasons aired (2017–2026)", favorite: false, rank: 16,
     shortDescription: "At a school that ranks students by merit, a seemingly average boy quietly manipulates events from behind the scenes.",
@@ -274,7 +332,7 @@ const collection = [
     verdict: "A cool, calculating psychological drama for viewers who enjoy strategy."
   },
   {
-    id: "anime-dragon-ball-z", title: "Dragon Ball Z", japaneseTitle: "ドラゴンボールZ", alternativeTitles: ["DBZ"],
+    id: "anime-dragon-ball-z", coverImage: "https://m.media-amazon.com/images/M/MV5BN2VlNTdlMzQtYzE5OC00YmYwLTgyZTItYjEzMWY0ZDNjMTJhXkEyXkFqcGc@._V1_.jpg", title: "Dragon Ball Z", japaneseTitle: "ドラゴンボールZ", alternativeTitles: ["DBZ"],
     type: "Anime", year: 1989, genres: ["Action", "Adventure", "Martial Arts"], themes: ["freedom-sacrifice", "ambition-power"],
     author: "Akira Toriyama", studio: "Toei Animation", episodes: 291, status: "Completed (1989–1996)", favorite: false, rank: 17,
     shortDescription: "Goku defends Earth from an escalating series of threats from space in the series that defined the shonen battle formula.",
@@ -287,7 +345,7 @@ const collection = [
     verdict: "A foundational action classic whose influence is still felt."
   },
   {
-    id: "anime-akame-ga-kill", title: "Akame ga Kill!", japaneseTitle: "アカメが斬る!", alternativeTitles: ["Akame ga Kiru"],
+    id: "anime-akame-ga-kill", coverImage: "https://m.media-amazon.com/images/M/MV5BYTQyZGQzMmUtNjcwMy00ZThiLWFmMzMtOTA0NTI3OWE0MTU0XkEyXkFqcGc@._V1_.jpg", title: "Akame ga Kill!", japaneseTitle: "アカメが斬る!", alternativeTitles: ["Akame ga Kiru"],
     type: "Anime", year: 2014, genres: ["Action", "Dark Fantasy", "Adventure"], themes: ["morality-justice", "ambition-power", "freedom-sacrifice"],
     author: "Takahiro, Tetsuya Tashiro", studio: "White Fox", episodes: 24, status: "Completed (2014)", favorite: false, rank: 18,
     shortDescription: "A young swordsman joins an assassin group fighting a corrupt empire, in a dark action story where no one is guaranteed to survive.",
@@ -300,7 +358,7 @@ const collection = [
     verdict: "A fast, dark action story that is willing to be ruthless."
   },
   {
-    id: "anime-bungo-stray-dogs", title: "Bungo Stray Dogs", japaneseTitle: "文豪ストレイドッグス", alternativeTitles: ["BSD"],
+    id: "anime-bungo-stray-dogs", coverImage: "https://m.media-amazon.com/images/M/MV5BYzA5Y2MzNDAtZjBjZi00OTUzLWI5NDAtMTg1ODRhMmU2MGY3XkEyXkFqcGc@._V1_.jpg", title: "Bungo Stray Dogs", japaneseTitle: "文豪ストレイドッグス", alternativeTitles: ["BSD"],
     type: "Anime", year: 2016, genres: ["Action", "Mystery", "Supernatural"], themes: ["identity-existence", "morality-justice"],
     author: "Kafka Asagiri, Sango Harukawa", studio: "Bones", status: "Multiple seasons since 2016", favorite: false, rank: 19,
     shortDescription: "Gifted individuals named after famous authors fight in Yokohama, where a detective agency and a criminal mafia clash over the city’s fate.",
@@ -313,7 +371,7 @@ const collection = [
     verdict: "A stylish and surprisingly heartfelt action series with a clever concept."
   },
   {
-    id: "anime-sakamoto-days", title: "Sakamoto Days", japaneseTitle: "SAKAMOTO DAYS サカモトデイズ", alternativeTitles: [],
+    id: "anime-sakamoto-days", coverImage: "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781974759002/sakamoto-days-vol-19-9781974759002_hr.jpg", title: "Sakamoto Days", japaneseTitle: "SAKAMOTO DAYS サカモトデイズ", alternativeTitles: [],
     type: "Anime", year: 2025, genres: ["Action", "Comedy", "Crime"], themes: ["identity-existence", "freedom-sacrifice"],
     author: "Yuto Suzuki", studio: "TMS Entertainment", episodes: 22, status: "Season 1 aired (2025); Season 2 premieres January 2027", favorite: false, rank: 20,
     shortDescription: "A legendary hitman retires to run a convenience store and start a family, but his past keeps finding him.",
@@ -326,8 +384,10 @@ const collection = [
     verdict: "A bright, inventive action comedy with real charm."
   },
   /* ---------- MANGA ---------- */
+
+
   {
-    id: "manga-tokyo-ghoul", title: "Tokyo Ghoul / Tokyo Ghoul:re", japaneseTitle: "東京喰種トーキョーグール / 東京喰種:re", alternativeTitles: ["Tokyo Ghoul", "Tokyo Ghoul:re", "Tokyo Kushu"],
+    id: "manga-tokyo-ghoul", coverImage: "https://m.media-amazon.com/images/I/81gv-D-LqhL._AC_UF894,1000_QL80_.jpg", title: "Tokyo Ghoul / Tokyo Ghoul:re", japaneseTitle: "東京喰種トーキョーグール / 東京喰種:re", alternativeTitles: ["Tokyo Ghoul", "Tokyo Ghoul:re", "Tokyo Kushu"],
     type: "Manga", year: 2011, genres: ["Dark Fantasy", "Horror", "Psychological", "Action"], themes: ["identity-existence", "human-nature"],
     author: "Sui Ishida", volumes: "30 (14 + 16)", chapters: "323 (144 + 179)", status: "Completed (2011–2018)", favorite: true, rank: 1,
     pitch: "A haunting story about identity, drawn with an intensity that no adaptation fully captures.",
@@ -341,7 +401,7 @@ const collection = [
     verdict: "A beautiful, painful and unforgettable manga that I place above everything else."
   },
   {
-    id: "manga-berserk", title: "Berserk", japaneseTitle: "ベルセルク", alternativeTitles: [],
+    id: "manga-berserk", coverImage: "https://upload.wikimedia.org/wikipedia/en/4/4a/Berserk_vol01.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", title: "Berserk", japaneseTitle: "ベルセルク", alternativeTitles: [],
     type: "Manga", year: 1989, genres: ["Dark Fantasy", "Action", "Adventure", "Horror"], themes: ["freedom-sacrifice", "ambition-power", "human-nature"],
     author: "Kentaro Miura (continued by Studio Gaga, supervised by Kouji Mori)", status: "Ongoing", favorite: true, rank: 2,
     pitch: "An epic of survival and will whose artwork alone justifies the reputation.",
@@ -355,7 +415,7 @@ const collection = [
     verdict: "A monumental dark fantasy and one of the most visually powerful works in manga."
   },
   {
-    id: "manga-20th-century-boys", title: "20th Century Boys", japaneseTitle: "20世紀少年", alternativeTitles: ["Nijusseiki Shonen", "21st Century Boys"],
+    id: "manga-20th-century-boys", coverImage: "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781421535388/naoki-urasawas-20th-century-boys-vol-20-9781421535388_hr.jpg", title: "20th Century Boys", japaneseTitle: "20世紀少年", alternativeTitles: ["Nijusseiki Shonen", "21st Century Boys"],
     type: "Manga", year: 1999, genres: ["Mystery", "Sci-Fi", "Thriller", "Drama"], themes: ["human-nature", "ambition-power", "identity-existence"],
     author: "Naoki Urasawa", volumes: "22 (+ 2 in 21st Century Boys)", status: "Completed (1999–2007)", favorite: true, rank: 3,
     pitch: "A huge mystery built from childhood memories, and an ending worth the long road.",
@@ -369,7 +429,7 @@ const collection = [
     verdict: "A sprawling, clever and emotional mystery that rewards patience."
   },
   {
-    id: "manga-monster", title: "Monster", japaneseTitle: "MONSTER モンスター", alternativeTitles: [],
+    id: "manga-monster", coverImage: "https://m.media-amazon.com/images/I/815xJbtOVfL._AC_UF894,1000_QL80_.jpg", title: "Monster", japaneseTitle: "MONSTER モンスター", alternativeTitles: [],
     type: "Manga", year: 1994, genres: ["Thriller", "Mystery", "Psychological", "Drama"], themes: ["morality-justice", "human-nature", "identity-existence"],
     author: "Naoki Urasawa", volumes: 18, chapters: 162, status: "Completed (1994–2001)", favorite: true, rank: 4,
     pitch: "The source of the thriller I admire most, with a patience few manga can match.",
@@ -383,7 +443,7 @@ const collection = [
     verdict: "A near-perfect psychological thriller and a benchmark for serious storytelling in manga."
   },
   {
-    id: "manga-vagabond", title: "Vagabond", japaneseTitle: "バガボンド", alternativeTitles: [],
+    id: "manga-vagabond", coverImage: "https://upload.wikimedia.org/wikipedia/en/9/99/Vagabond_%28manga%29_vol._1.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", title: "Vagabond", japaneseTitle: "バガボンド", alternativeTitles: [],
     type: "Manga", year: 1998, genres: ["Historical", "Martial Arts", "Drama", "Action"], themes: ["identity-existence", "ambition-power"],
     author: "Takehiko Inoue (based on Eiji Yoshikawa’s novel Musashi)", volumes: 37, status: "On hiatus since 2015", favorite: true, rank: 5,
     pitch: "A meditation on strength painted in ink, quiet and overwhelming at once.",
@@ -397,7 +457,7 @@ const collection = [
     verdict: "A profound and beautiful manga, still unfinished, but already one of the finest."
   },
   {
-    id: "manga-jujutsu-kaisen", title: "Jujutsu Kaisen", japaneseTitle: "呪術廻戦", alternativeTitles: ["JJK"],
+    id: "manga-jujutsu-kaisen", coverImage: "https://m.media-amazon.com/images/I/81TmHlRleJL.jpg", title: "Jujutsu Kaisen", japaneseTitle: "呪術廻戦", alternativeTitles: ["JJK"],
     type: "Manga", year: 2018, genres: ["Dark Fantasy", "Action", "Supernatural"], themes: ["freedom-sacrifice", "human-nature"],
     author: "Gege Akutami", volumes: 30, chapters: 271, status: "Completed (2018–2024)", favorite: false, rank: 6,
     shortDescription: "A high schooler becomes the vessel of a powerful curse and joins a school of sorcerers in a story where power always has a price.",
@@ -410,7 +470,7 @@ const collection = [
     verdict: "A sharp, dark and fast shonen that never plays it safe."
   },
   {
-    id: "manga-bleach", title: "Bleach", japaneseTitle: "BLEACH ブリーチ", alternativeTitles: [],
+    id: "manga-bleach", coverImage: "https://upload.wikimedia.org/wikipedia/en/3/3f/Bleach_%28manga%29_1.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", title: "Bleach", japaneseTitle: "BLEACH ブリーチ", alternativeTitles: [],
     type: "Manga", year: 2001, genres: ["Action", "Supernatural", "Adventure"], themes: ["freedom-sacrifice", "identity-existence"],
     author: "Tite Kubo", volumes: 74, chapters: 686, status: "Completed (2001–2016)", favorite: false, rank: 7,
     shortDescription: "A teenager who sees ghosts inherits the powers of a Soul Reaper and is drawn into a vast conflict between worlds.",
@@ -423,7 +483,7 @@ const collection = [
     verdict: "Stylish and heartfelt, with a visual identity few manga can match."
   },
   {
-    id: "manga-sakamoto-days", title: "Sakamoto Days", japaneseTitle: "SAKAMOTO DAYS サカモトデイズ", alternativeTitles: [],
+    id: "manga-sakamoto-days", coverImage: "https://m.media-amazon.com/images/I/81fNp2prCvL._AC_UF894,1000_QL80_.jpg", title: "Sakamoto Days", japaneseTitle: "SAKAMOTO DAYS サカモトデイズ", alternativeTitles: [],
     type: "Manga", year: 2020, genres: ["Action", "Comedy", "Crime"], themes: ["identity-existence", "freedom-sacrifice"],
     author: "Yuto Suzuki", volumes: 31, chapters: 284, status: "Completed (2020–2026)", favorite: false, rank: 8,
     shortDescription: "A legendary hitman retires to run a convenience store and fights to protect his new family from the world he left.",
@@ -436,7 +496,7 @@ const collection = [
     verdict: "Inventive, funny and thrilling, a modern Jump highlight."
   },
   {
-    id: "manga-one-piece", title: "One Piece", japaneseTitle: "ONE PIECE ワンピース", alternativeTitles: ["Wan Pīsu"],
+    id: "manga-one-piece", coverImage: "https://m.media-amazon.com/images/I/91NxYvUNf6L.jpg", title: "One Piece", japaneseTitle: "ONE PIECE ワンピース", alternativeTitles: ["Wan Pīsu"],
     type: "Manga", year: 1997, genres: ["Adventure", "Fantasy", "Action", "Comedy"], themes: ["freedom-sacrifice", "ambition-power", "morality-justice"],
     author: "Eiichiro Oda", status: "Ongoing", favorite: false, rank: 9,
     shortDescription: "Monkey D. Luffy and his crew sail the Grand Line in search of the greatest treasure in the world in one of manga’s most ambitious adventures.",
@@ -449,7 +509,7 @@ const collection = [
     verdict: "A gigantic, joyful adventure and a monumental achievement."
   },
   {
-    id: "manga-vinland-saga", title: "Vinland Saga", japaneseTitle: "ヴィンランド・サガ", alternativeTitles: [],
+    id: "manga-vinland-saga", coverImage: "https://upload.wikimedia.org/wikipedia/en/5/51/Vinland_Saga_volume_01_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", title: "Vinland Saga", japaneseTitle: "ヴィンランド・サガ", alternativeTitles: [],
     type: "Manga", year: 2005, genres: ["Historical", "Action", "Drama", "Adventure"], themes: ["human-nature", "freedom-sacrifice", "morality-justice"],
     author: "Makoto Yukimura", volumes: 27, status: "Completed (2005–2022)", favorite: false, rank: 10,
     shortDescription: "A young Viking raised on revenge slowly becomes a man searching for a world without war.",
@@ -462,7 +522,7 @@ const collection = [
     verdict: "A profound historical epic about violence and redemption."
   },
   {
-    id: "manga-death-note", title: "Death Note", japaneseTitle: "DEATH NOTE デスノート", alternativeTitles: [],
+    id: "manga-death-note", coverImage: "https://upload.wikimedia.org/wikipedia/en/6/6f/Death_Note_Vol_1.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", title: "Death Note", japaneseTitle: "DEATH NOTE デスノート", alternativeTitles: [],
     type: "Manga", year: 2003, genres: ["Psychological", "Thriller", "Supernatural", "Mystery"], themes: ["morality-justice", "psychological-warfare", "ambition-power"],
     author: "Tsugumi Ohba, Takeshi Obata", volumes: 12, chapters: 108, status: "Completed (2003–2006)", favorite: false, rank: 11,
     shortDescription: "A student who finds a notebook that kills anyone whose name he writes in it enters a battle of intellects with the world’s greatest detective.",
@@ -475,7 +535,7 @@ const collection = [
     verdict: "A razor-sharp thriller built on ideas, still thrilling to read."
   },
   {
-    id: "manga-chainsaw-man", title: "Chainsaw Man", japaneseTitle: "チェンソーマン", alternativeTitles: ["CSM"],
+    id: "manga-chainsaw-man", coverImage: "https://shop.viz.com/cdn/shop/files/white-9781974709939.jpg?v=1743521653", title: "Chainsaw Man", japaneseTitle: "チェンソーマン", alternativeTitles: ["CSM"],
     type: "Manga", year: 2018, genres: ["Dark Fantasy", "Action", "Horror", "Comedy"], themes: ["human-nature", "identity-existence"],
     author: "Tatsuki Fujimoto", volumes: 24, chapters: 232, status: "Completed (2018–2026)", favorite: false, rank: 12,
     shortDescription: "A young man in debt merges with a chainsaw devil and joins a government agency that hunts devils, in a story that is brutal, strange and unexpectedly tender.",
@@ -488,7 +548,7 @@ const collection = [
     verdict: "Wild, imaginative and emotionally surprising, one of the most distinctive voices in modern manga."
   },
   {
-    id: "manga-attack-on-titan", title: "Attack on Titan", japaneseTitle: "進撃の巨人", alternativeTitles: ["Shingeki no Kyojin", "AoT"],
+    id: "manga-attack-on-titan", coverImage: "https://m.media-amazon.com/images/I/91F-m3Zm1xL._UF1000,1000_QL80_.jpg", title: "Attack on Titan", japaneseTitle: "進撃の巨人", alternativeTitles: ["Shingeki no Kyojin", "AoT"],
     type: "Manga", year: 2009, genres: ["Dark Fantasy", "Action", "Drama", "Mystery"], themes: ["freedom-sacrifice", "morality-justice", "human-nature"],
     author: "Hajime Isayama", volumes: 34, chapters: 139, status: "Completed (2009–2021)", favorite: false, rank: 13,
     shortDescription: "Humanity hides behind enormous walls from man-eating giants, and one boy’s vow of revenge opens the door to a far larger story.",
@@ -501,7 +561,7 @@ const collection = [
     verdict: "A bold, carefully built saga whose ambition outweighs its rough edges."
   },
   {
-    id: "manga-oyasumi-punpun", title: "Oyasumi Punpun", japaneseTitle: "おやすみプンプン", alternativeTitles: ["Goodnight Punpun", "Punpun"],
+    id: "manga-oyasumi-punpun", coverImage: "https://images.cdn3.buscalibre.com/fit-in/360x360/92/79/9279a0b61ac4fcb5c93feb2152bba13b.jpg", title: "Oyasumi Punpun", japaneseTitle: "おやすみプンプン", alternativeTitles: ["Goodnight Punpun", "Punpun"],
     type: "Manga", year: 2007, genres: ["Drama", "Psychological"], themes: ["identity-existence", "human-nature"],
     author: "Inio Asano", volumes: 13, chapters: 147, status: "Completed (2007–2013)", favorite: false, rank: 14,
     shortDescription: "A boy drawn as a simple bird grows up through adolescence and adulthood in a raw, painfully honest story about loneliness and growing up.",
@@ -514,7 +574,7 @@ const collection = [
     verdict: "Painful, honest and deeply human, a modern classic of introspective manga."
   },
   {
-    id: "manga-pluto", title: "Pluto", japaneseTitle: "PLUTO プルートウ", alternativeTitles: ["Pluto: Urasawa x Tezuka"],
+    id: "manga-pluto", coverImage: "https://m.media-amazon.com/images/I/91R94bXZFFL._AC_UF894,1000_QL80_.jpg", title: "Pluto", japaneseTitle: "PLUTO プルートウ", alternativeTitles: ["Pluto: Urasawa x Tezuka"],
     type: "Manga", year: 2003, genres: ["Sci-Fi", "Mystery", "Drama", "Thriller"], themes: ["human-nature", "morality-justice", "identity-existence"],
     author: "Naoki Urasawa (with Takashi Nagasaki; based on Osamu Tezuka’s Astro Boy)", volumes: 8, status: "Completed (2003–2009)", favorite: false, rank: 15,
     shortDescription: "A reimagining of an Astro Boy story as a murder mystery, in which a robot detective investigates the deaths of the world’s greatest robots.",
@@ -527,7 +587,7 @@ const collection = [
     verdict: "A moving, elegantly told science fiction mystery."
   },
   {
-    id: "manga-the-climber", title: "The Climber", japaneseTitle: "孤高の人", alternativeTitles: ["Kokō no Hito", "Kokou no Hito"],
+    id: "manga-the-climber", coverImage: "https://upload.wikimedia.org/wikipedia/en/f/f6/Kokou_no_Hito_1.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", title: "The Climber", japaneseTitle: "孤高の人", alternativeTitles: ["Kokō no Hito", "Kokou no Hito"],
     type: "Manga", year: 2007, genres: ["Drama", "Adventure", "Psychological"], themes: ["identity-existence", "freedom-sacrifice"],
     author: "Shin’ichi Sakamoto (based on the novel by Jirō Nitta)", volumes: 17, chapters: 170, status: "Completed (2007–2011)", favorite: false, rank: 16,
     shortDescription: "A solitary young man finds purpose in mountaineering and pushes himself toward some of the most dangerous peaks in the world.",
@@ -540,7 +600,7 @@ const collection = [
     verdict: "A tense, immersive story of obsession and endurance."
   },
   {
-    id: "manga-usogui", title: "Usogui", japaneseTitle: "嘘喰い", alternativeTitles: ["Lie Eater"],
+    id: "manga-usogui", coverImage: "https://i.ebayimg.com/images/g/bXsAAeSwO2RooA0R/s-l400.jpg", title: "Usogui", japaneseTitle: "嘘喰い", alternativeTitles: ["Lie Eater"],
     type: "Manga", year: 2006, genres: ["Thriller", "Psychological", "Action"], themes: ["psychological-warfare", "ambition-power", "human-nature"],
     author: "Toshio Sako", volumes: 49, chapters: 539, status: "Completed (2006–2022)", favorite: false, rank: 17,
     shortDescription: "A legendary gambler who can see through any lie takes on a criminal organisation’s high-stakes underground games.",
@@ -553,7 +613,7 @@ const collection = [
     verdict: "A thrilling, inventive and endlessly clever battle of wits."
   },
   {
-    id: "manga-naruto", title: "Naruto", japaneseTitle: "NARUTO -ナルト-", alternativeTitles: [],
+    id: "manga-naruto", coverImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFw6ipnNJmcwqRsvmVrAPYFfrQ15_BK9_BUrdvZJW-wYCKYSuzDs8kEg&s=10", title: "Naruto", japaneseTitle: "NARUTO -ナルト-", alternativeTitles: [],
     type: "Manga", year: 1999, genres: ["Action", "Adventure", "Martial Arts", "Fantasy"], themes: ["identity-existence", "morality-justice", "freedom-sacrifice"],
     author: "Masashi Kishimoto", volumes: 72, chapters: 700, status: "Completed (1999–2014)", favorite: false, rank: 18,
     shortDescription: "A lonely young ninja with a sealed beast inside him dreams of becoming Hokage, the leader of his village.",
@@ -566,7 +626,7 @@ const collection = [
     verdict: "A heartfelt, influential shonen classic with a strong emotional centre."
   },
   {
-    id: "manga-hunter-x-hunter", title: "Hunter × Hunter", japaneseTitle: "HUNTER×HUNTER ハンターハンター", alternativeTitles: ["Hunter x Hunter", "HxH"],
+    id: "manga-hunter-x-hunter", coverImage: "https://upload.wikimedia.org/wikipedia/en/e/e8/Hunter_%C3%97_Hunter_vol._1.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", title: "Hunter × Hunter", japaneseTitle: "HUNTER×HUNTER ハンターハンター", alternativeTitles: ["Hunter x Hunter", "HxH"],
     type: "Manga", year: 1998, genres: ["Adventure", "Fantasy", "Action"], themes: ["psychological-warfare", "ambition-power", "morality-justice"],
     author: "Yoshihiro Togashi", status: "On hiatus (since chapter 420, 2026)", favorite: false, rank: 19,
     shortDescription: "A boy sets out to become a Hunter and find his father in a story that keeps reinventing itself and is always smarter than it looks.",
@@ -579,7 +639,7 @@ const collection = [
     verdict: "A brilliant and unpredictable adventure whose unfinished state adds to its legend."
   },
   {
-    id: "manga-moriarty-the-patriot", title: "Moriarty the Patriot", japaneseTitle: "憂国のモリアーティ", alternativeTitles: ["Yūkoku no Moriarty"],
+    id: "manga-moriarty-the-patriot", coverImage: "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781974717156/moriarty-the-patriot-vol-1-9781974717156_hr.jpg", title: "Moriarty the Patriot", japaneseTitle: "憂国のモリアーティ", alternativeTitles: ["Yūkoku no Moriarty"],
     type: "Manga", year: 2016, genres: ["Mystery", "Historical", "Crime", "Thriller"], themes: ["morality-justice", "ambition-power", "psychological-warfare"],
     author: "Ryosuke Takeuchi, Hikaru Miyoshi (based on Arthur Conan Doyle’s Sherlock Holmes)", volumes: "19 (Part 1)", status: "Part 1 completed (2016–2022); Part 2 began December 2024", favorite: false, rank: 20,
     shortDescription: "A reimagining of Sherlock Holmes’ famous rival as a young mastermind who plans to reshape Victorian England’s class system.",
@@ -605,7 +665,7 @@ function normalizeEntry(raw, index) {
   const entry = Object.assign({
     alternativeTitles: [], genres: [], themes: [], author: "", studio: "",
     episodes: null, chapters: null, volumes: null, status: "", rating: null,
-    favorite: false, rank: null, coverImage: "images/" + directory + "/" + slug + ".webp",
+    favorite: false, rank: null, coverImage: COVER_IMAGES[raw.id] ?? ("images/" + directory + "/" + slug + ".webp"),
     bannerImage: "", pitch: "", shortDescription: "", synopsis: "", personalOpinion: "",
     storyAnalysis: "", characterAnalysis: "", philosophy: "", visualAnalysis: "",
     verdict: "", spoilers: "", reviewStatus: "draft", favoriteCharacters: []
@@ -897,7 +957,7 @@ function getOverallRating(entry) {
       els.activeTheme.hidden = true;
     }
     $$("[data-filter]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === state.type)));
-    $$("[data-view]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.view === state.view)));
+    $$(".view-toggle [data-view]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.view === state.view)));
   }
 
   function buildGenreOptions() {
@@ -1486,7 +1546,7 @@ function getOverallRating(entry) {
     els.genreSelect.addEventListener("change", () => { state.genre = els.genreSelect.value; renderCollection(); });
     els.sortSelect.addEventListener("change", () => { state.sort = els.sortSelect.value; renderCollection(); });
     $$("[data-filter]").forEach((button) => button.addEventListener("click", () => { state.type = button.dataset.filter; renderCollection(); }));
-    $$("[data-view]").forEach((button) => button.addEventListener("click", () => {
+    $$(".view-toggle [data-view]").forEach((button) => button.addEventListener("click", () => {
       state.view = button.dataset.view;
       storageWrite(SITE_CONFIG.storageKeys.view, state.view);
       renderCollection();

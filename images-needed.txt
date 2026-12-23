@@ -1,0 +1,61 @@
+IMAGE CHECKLIST for collection.html
+=================================
+ 
+1. Put each file at the exact path shown (WebP recommended, posters 2:3, e.g. 400x600 or larger).
+2. In js/collection.js set  useLocalImages: true  in SITE_CONFIG.
+3. Missing files are fine: the page automatically shows its designed placeholder for them.
+ 
+HERO (optional slideshow, wide images ~1920x1080, 1 to 5 files)
+  images/hero/hero-01.webp
+  images/hero/hero-02.webp
+  images/hero/hero-03.webp
+  images/hero/hero-04.webp
+  images/hero/hero-05.webp
+ 
+ANIME COVERS
+  images/anime/monster.webp    <- Monster
+  images/anime/bleach.webp    <- Bleach / Thousand-Year Blood War
+  images/anime/jujutsu-kaisen.webp    <- Jujutsu Kaisen
+  images/anime/death-note.webp    <- Death Note
+  images/anime/attack-on-titan.webp    <- Attack on Titan
+  images/anime/naruto-shippuden.webp    <- Naruto Shippuden
+  images/anime/one-piece.webp    <- One Piece
+  images/anime/hunter-x-hunter.webp    <- Hunter × Hunter (2011)
+  images/anime/vinland-saga.webp    <- Vinland Saga
+  images/anime/solo-leveling.webp    <- Solo Leveling
+  images/anime/tokyo-ghoul.webp    <- Tokyo Ghoul
+  images/anime/code-geass.webp    <- Code Geass: Lelouch of the Rebellion
+  images/anime/demon-slayer.webp    <- Demon Slayer: Kimetsu no Yaiba
+  images/anime/psycho-pass.webp    <- Psycho-Pass
+  images/anime/detective-conan.webp    <- Detective Conan
+  images/anime/classroom-of-the-elite.webp    <- Classroom of the Elite
+  images/anime/dragon-ball-z.webp    <- Dragon Ball Z
+  images/anime/akame-ga-kill.webp    <- Akame ga Kill!
+  images/anime/bungo-stray-dogs.webp    <- Bungo Stray Dogs
+  images/anime/sakamoto-days.webp    <- Sakamoto Days
+ 
+MANGA COVERS
+  images/manga/tokyo-ghoul.webp    <- Tokyo Ghoul / Tokyo Ghoul:re
+  images/manga/berserk.webp    <- Berserk
+  images/manga/20th-century-boys.webp    <- 20th Century Boys
+  images/manga/monster.webp    <- Monster
+  images/manga/vagabond.webp    <- Vagabond
+  images/manga/jujutsu-kaisen.webp    <- Jujutsu Kaisen
+  images/manga/bleach.webp    <- Bleach
+  images/manga/sakamoto-days.webp    <- Sakamoto Days
+  images/manga/one-piece.webp    <- One Piece
+  images/manga/vinland-saga.webp    <- Vinland Saga
+  images/manga/death-note.webp    <- Death Note
+  images/manga/chainsaw-man.webp    <- Chainsaw Man
+  images/manga/attack-on-titan.webp    <- Attack on Titan
+  images/manga/oyasumi-punpun.webp    <- Oyasumi Punpun
+  images/manga/pluto.webp    <- Pluto
+  images/manga/the-climber.webp    <- The Climber
+  images/manga/usogui.webp    <- Usogui
+  images/manga/naruto.webp    <- Naruto
+  images/manga/hunter-x-hunter.webp    <- Hunter × Hunter
+  images/manga/moriarty-the-patriot.webp    <- Moriarty the Patriot
+ 
+CHARACTER PORTRAITS (only if you add favoriteCharacters)
+  images/characters/<character-name>.webp  (3:4, e.g. 320x440)
+ 
